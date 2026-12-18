@@ -43,6 +43,22 @@
   --mark: #0b1026;
 }
 
+.tone-sun {
+  --ground: #f5d67b;
+  --ink: #0b1026;
+  --mute: #4c4220;
+  --rule: #c7a544;
+  --mark: #0b1026;
+}
+
+.tone-blue {
+  --ground: #2f43b5;
+  --ink: #f2f4fa;
+  --mute: #cdd5f7;
+  --rule: #5a6cd0;
+  --mark: #f5d67b;
+}
+
 html {
   scroll-behavior: smooth;
 }
@@ -139,6 +155,36 @@ body {
 @keyframes rise {
   from {
     transform: translateY(120%);
+  }
+}
+
+/* ─── Experiencia: paneles que se apilan ─────────────────────────────────── */
+
+.jobs {
+  display: flow-root;
+}
+.job {
+  --tab: 4rem;
+  --height: 38.5rem;
+  position: relative;
+}
+@media (min-width: 768px) {
+  .job {
+    --tab: 5rem;
+    --height: 33.75rem;
+  }
+}
+/*
+ * Solo si el panel cabe entero en pantalla; si no, se leen uno tras otro.
+ * Misma altura para que cada panel tape por completo al anterior, y margen
+ * decreciente para que toda la pila se suelte a la vez.
+ */
+@media (min-width: 768px) and (min-height: 750px), (max-width: 767px) and (min-height: 800px) {
+  .job {
+    position: sticky;
+    top: calc(var(--i) * var(--tab));
+    min-height: var(--height);
+    margin-bottom: calc((var(--count) - 1 - var(--i)) * var(--tab));
   }
 }
 

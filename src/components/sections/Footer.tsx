@@ -1,3 +1,4 @@
+import { Figure } from "@/components/Figure";
 import { Stars } from "@/components/Stars";
 import { profile } from "@/lib/profile";
 
@@ -17,7 +18,7 @@ export function Footer() {
       <Stars className="inset-x-0 bottom-36 top-[25rem] md:bottom-24 md:top-[32rem]" />
       <div className="relative mx-auto flex w-full max-w-6xl flex-col justify-between px-6 pb-10 pt-28 md:pt-40">
         <div>
-          <h2 className="text-4xl font-extrabold leading-none tracking-[-0.03em]">Contacto</h2>
+          <h2 className="text-5xl font-extrabold leading-none tracking-[-0.035em] md:text-7xl">Contacto</h2>
           <p className="mt-6 max-w-[40ch] text-lg leading-relaxed text-mute">
             ¿Tienes un proyecto o una vacante? Escríbeme por correo.
           </p>
@@ -28,7 +29,8 @@ export function Footer() {
             {profile.email}
           </a>
         </div>
-        <div className="mt-16 flex flex-wrap justify-between gap-x-8 gap-y-4 text-mute">
+        <Figure name="cat" className="my-8 ml-auto h-64 w-64 md:my-4 md:h-[23rem] md:w-[23rem]" />
+        <div className="flex flex-wrap justify-between gap-x-8 gap-y-4 text-mute">
           <ul className="flex gap-6">
             {LINKS.map((link) => (
               <li key={link.label}>

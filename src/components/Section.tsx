@@ -23,17 +23,15 @@ export function Section({
       data-tone={tone}
       className={`tone-${tone} relative overflow-clip bg-ground text-ink`}
     >
-      {stars && <Stars className="inset-y-0 left-0 hidden w-[calc(50%-18rem)] lg:block" />}
+      {stars && <Stars className="left-1/2 right-0 top-0 hidden h-[18rem] md:block" />}
       <div
         data-exit
-        className="relative mx-auto grid max-w-6xl gap-10 px-6 pb-28 pt-28 md:pb-44 md:pt-40 lg:grid-cols-[15rem_1fr] lg:gap-12"
+        className="relative mx-auto max-w-6xl px-6 pb-28 pt-28 md:pb-40 md:pt-40"
       >
-        <div>
-          <h2 className="text-4xl font-extrabold leading-none tracking-[-0.03em] lg:sticky lg:top-28">
-            {title}
-          </h2>
-        </div>
-        <div className="min-w-0">{children}</div>
+        <h2 className="text-5xl font-extrabold leading-none tracking-[-0.035em] md:text-7xl">
+          {title}
+        </h2>
+        <div className="mt-12 md:mt-16">{children}</div>
       </div>
     </section>
   );

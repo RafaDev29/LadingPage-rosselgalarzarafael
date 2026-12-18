@@ -1,3 +1,5 @@
+import { initFigures } from "@/lib/particles";
+
 /**
  * Movimiento de la página, sin librerías:
  *  - la galaxia de la portada (canvas 2D, puntos nítidos)
@@ -8,7 +10,11 @@
 export function initMotion(): () => void {
   const stop = new AbortController();
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const cleanups = [initGalaxy(still, stop.signal), initScroll(still, stop.signal)];
+  const cleanups = [
+    initGalaxy(still, stop.signal),
+    initFigures(still, stop.signal),
+    initScroll(still, stop.signal),
+  ];
   return () => {
     stop.abort();
     cleanups.forEach((cleanup) => cleanup());

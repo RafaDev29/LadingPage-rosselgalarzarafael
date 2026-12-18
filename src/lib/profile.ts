@@ -1,3 +1,5 @@
+import type { FigureName } from "@/lib/figures";
+
 /**
  * Fuente única de verdad para tus datos profesionales (sincronizada con tu
  * README de GitHub). Edita este archivo y toda la landing se actualiza.
@@ -43,6 +45,8 @@ export const skills: { title: string; items: string[] }[] = [
 /* ─── Experiencia Profesional ──────────────────────────────────────────────── */
 
 export type Experience = {
+  /** Figura de puntos que acompaña al panel */
+  figure: FigureName;
   company: string;
   url?: string;
   role: string;
@@ -59,6 +63,7 @@ export type Experience = {
 export const experience: Experience[] = [
   {
     company: "Perseal",
+    figure: "phone",
     role: "Desarrollador Full Stack",
     location: "Lima, Perú",
     period: "ago 2026 — presente",
@@ -72,6 +77,7 @@ export const experience: Experience[] = [
   },
   {
     company: "QhatuPE",
+    figure: "bag",
     url: "https://qhatupe.com",
     role: "Cofundador & Desarrollador Full Stack",
     location: "Lima, Perú",
@@ -87,6 +93,7 @@ export const experience: Experience[] = [
   },
   {
     company: "D&A Intelligent Solutions",
+    figure: "cloud",
     role: "Desarrollador Full Stack",
     location: "Madrid, remoto",
     period: "ene 2025 — dic 2025",
@@ -99,6 +106,7 @@ export const experience: Experience[] = [
   },
   {
     company: "SYS & NET del Perú",
+    figure: "pin",
     role: "Desarrollador Full Stack",
     location: "Lima, Perú",
     period: "nov 2023 — may 2026",
@@ -127,6 +135,7 @@ export const education = [
 /* ─── Proyectos ───────────────────────────────────────────────────────────── */
 
 export type Project = {
+  figure: FigureName;
   name: string;
   description: string;
   tags: string[];
@@ -135,29 +144,34 @@ export type Project = {
 export const projects: Project[] = [
   {
     name: "Monitor S4",
+    figure: "bell",
     description:
       "Sistema SaaS de gestión de alertas: análisis en tiempo real, integración de APIs de terceros y monitoreo continuo de vehículos con alertas inteligentes.",
     tags: ["NestJS", "WebSockets", "AWS"],
   },
   {
     name: "SIMTRA",
+    figure: "bolt",
     description:
       "Monitoreo inteligente de transformadores eléctricos: alertas en tiempo real, detección temprana de fallos y optimización del mantenimiento preventivo.",
     tags: ["Tiempo real", "Alertas"],
   },
   {
     name: "Edispatch",
+    figure: "truck",
     description: "Sistema de despacho y asignación inteligente de unidades en campo.",
     tags: ["Node.js", "PostgreSQL"],
   },
   {
     name: "Retranslator",
+    figure: "antenna",
     description:
       "Retransmisión de tramas GPS entre plataformas de rastreo: protocolos, sockets y tolerancia a fallos.",
     tags: ["TCP/IP", "Node.js", "Microservicios"],
   },
   {
     name: "Ebeacons",
+    figure: "beacon",
     description: "Telemetría de activos con beacons BLE y geocercas.",
     tags: ["IoT", "NestJS"],
   },
