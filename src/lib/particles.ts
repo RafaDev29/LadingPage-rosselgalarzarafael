@@ -80,7 +80,9 @@ export class Field {
     const resize = new ResizeObserver(() => this.resize());
     resize.observe(canvas);
     const seen = new IntersectionObserver(
-      ([entry]) => {
+      (entries) => {
+        // Pueden llegar varios avisos juntos: vale el último
+        const entry = entries[entries.length - 1];
         const shown = entry.isIntersecting && entry.intersectionRatio > 0.2;
         if (shown && !this.visible) this.start();
         else if (!entry.isIntersecting && this.visible) this.stop();
@@ -121,7 +123,7 @@ export class Field {
     this.canvas.height = this.height * ratio;
     this.ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
     const area = this.figure ? Math.min(this.width, this.height) ** 2 : this.width * this.height;
-    const count = Math.round(Math.max(320, Math.min(area / (this.figure ? 70 : 42), 5200)));
+    const count = Math.round(Math.max(480, Math.min(area / (this.figure ? 45 : 42), 5200)));
     if (count !== this.particles.length) {
       this.particles = Array.from({ length: count }, () => ({
         ...this.scattered(),

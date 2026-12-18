@@ -23,14 +23,50 @@ const dot = (c: Ctx, x: number, y: number, r: number) => {
 };
 
 export const FIGURES = {
-  /** Apps móviles */
-  phone(c: Ctx) {
+  /** Precinto de seguridad: placa con código de barras y tira dentada que cierra en lazo */
+  seal(c: Ctx) {
+    c.save();
+    c.translate(51, 54);
+    c.rotate(-0.42);
+    // Placa, con las barras recortadas
     c.beginPath();
-    c.roundRect(27, 5, 46, 90, 9);
-    c.stroke();
-    c.fillRect(43, 12, 14, 3);
-    for (const x of [36, 53]) for (const y of [27, 45, 63]) c.fillRect(x, y, 11, 11);
-    c.fillRect(42, 83, 16, 3);
+    c.roundRect(-52, 2, 54, 32, 4);
+    c.fill();
+    c.globalCompositeOperation = "destination-out";
+    for (const [x, w] of [[-45, 5], [-36, 3], [-29, 7], [-18, 3], [-11, 5]]) c.fillRect(x, 8, w, 20);
+    c.globalCompositeOperation = "source-over";
+    // Cierre
+    c.fillRect(5, 5, 14, 26);
+    // Tira: sale del cierre, da la vuelta y lo atraviesa hasta la punta
+    const strap: [Pair, Pair, Pair, Pair][] = [
+      [[19, 18], [56, 16], [58, -46], [18, -46]],
+      [[18, -46], [-16, -46], [-10, -14], [12, 5]],
+      [[12, 31], [15, 36], [19, 42], [25, 47]],
+    ];
+    c.lineWidth = 3;
+    for (const [from, one, two, to] of strap) {
+      c.beginPath();
+      c.moveTo(...from);
+      c.bezierCurveTo(...one, ...two, ...to);
+      c.stroke();
+    }
+    // Dientes por el lado de afuera
+    c.lineWidth = 1.8;
+    const at = (k: 0 | 1, t: number, [p, q, r, s]: [Pair, Pair, Pair, Pair]) =>
+      p[k] * (1 - t) ** 3 + 3 * q[k] * t * (1 - t) ** 2 + 3 * r[k] * t * t * (1 - t) + s[k] * t ** 3;
+    strap.slice(0, 2).forEach((curve, n) => {
+      const teeth = n ? 10 : 15;
+      for (let i = 1; i < teeth; i++) {
+        const t = i / teeth;
+        const x = at(0, t, curve);
+        const y = at(1, t, curve);
+        const dx = at(0, t + 0.01, curve) - x;
+        const dy = at(1, t + 0.01, curve) - y;
+        const size = 5 / Math.hypot(dx, dy);
+        line(c, [[x, y], [x - dy * size, y + dx * size]]);
+      }
+    });
+    c.restore();
   },
   /** Tiendas virtuales */
   bag(c: Ctx) {
