@@ -173,9 +173,11 @@ export const experience: Experience[] = [
     period: "ago 2026 — presente",
     current: true,
     bullets: [
-      "Desarrollo y mantenimiento de aplicaciones web, desde el backend hasta la interfaz de usuario.",
+      "Desarrollo full stack de aplicaciones web con NestJS en el backend y Next.js en el frontend.",
+      "Aplicaciones móviles con React Native publicadas en Google Play Store.",
+      "Integraciones de los sistemas con Odoo.",
     ],
-    stack: ["Node.js", "TypeScript"],
+    stack: ["NestJS", "Next.js", "React Native", "Odoo"],
   },
   {
     company: "QhatuPE",
