@@ -1,22 +1,46 @@
 @import "tailwindcss";
 
-/* Azul noche, blanco y un solo acento amarillo. Sin sombras, brillos ni blur. */
+/*
+ * Cada sección elige un tono (.tone-*) y todo su contenido toma de ahí fondo,
+ * texto, texto secundario, líneas y acento. Sin sombras, brillos ni blur.
+ */
+@theme inline {
+  --color-ground: var(--ground);
+  --color-ink: var(--ink);
+  --color-mute: var(--mute);
+  --color-rule: var(--rule);
+  --color-mark: var(--mark);
+  --font-sans: var(--font-overpass), system-ui, sans-serif;
+}
+
 @theme {
   --color-night: #0b1026;
-  --color-line: #2a3256;
-  --color-star: #f2f4fa;
-  --color-muted: #a3abc4;
   --color-sun: #f5d67b;
+}
 
-  --font-sans: var(--font-overpass), system-ui, sans-serif;
+:root,
+.tone-night {
+  --ground: #0b1026;
+  --ink: #f2f4fa;
+  --mute: #a3abc4;
+  --rule: #2a3256;
+  --mark: #f5d67b;
+}
 
-  --animate-galaxy: galaxy 360s linear infinite;
+.tone-light {
+  --ground: #f2f4fa;
+  --ink: #0b1026;
+  --mute: #4d5675;
+  --rule: #c9cfe2;
+  --mark: #2f43b5;
+}
 
-  @keyframes galaxy {
-    to {
-      transform: rotate(-360deg);
-    }
-  }
+.tone-sky {
+  --ground: #a9b6e0;
+  --ink: #0b1026;
+  --mute: #27305a;
+  --rule: #7f8ec4;
+  --mark: #0b1026;
 }
 
 html {
@@ -24,22 +48,128 @@ html {
 }
 
 body {
-  background: var(--color-night);
-  color: var(--color-star);
+  background: #0b1026;
+  color: var(--ink);
 }
 
 ::selection {
-  background: var(--color-sun);
-  color: var(--color-night);
+  background: #f5d67b;
+  color: #0b1026;
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-sun);
+  outline: 2px solid var(--mark);
   outline-offset: 4px;
+}
+
+/* ─── Header ─────────────────────────────────────────────────────────────── */
+
+.site-header {
+  background: transparent;
+  color: var(--ink);
+  transition:
+    background-color 0.35s,
+    color 0.35s,
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.site-header[data-solid] {
+  background: var(--ground);
+}
+.site-header[data-hidden]:not(:focus-within) {
+  transform: translateY(-100%);
+}
+.nav-mark {
+  transform-origin: left;
+  transition:
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.2s;
+}
+
+.menu {
+  visibility: hidden;
+  clip-path: inset(0 0 100% 0);
+  transition:
+    clip-path 0.55s cubic-bezier(0.76, 0, 0.24, 1),
+    visibility 0s 0.55s;
+}
+[data-menu-open] .menu {
+  visibility: visible;
+  clip-path: inset(0);
+  transition-delay: 0s;
+}
+.menu li > a {
+  transform: translateY(110%);
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+[data-menu-open] .menu li > a {
+  transform: none;
+  transition-delay: calc(0.18s + var(--i) * 0.05s);
+}
+.menu-bars i {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+[data-menu-open] .menu-bars i:first-child {
+  transform: translateY(4px) rotate(45deg);
+}
+[data-menu-open] .menu-bars i:last-child {
+  transform: translateY(-4px) rotate(-45deg);
+}
+
+/* ─── Portada ────────────────────────────────────────────────────────────── */
+
+/* Se queda fija mientras la primera sección sube por encima */
+@media (min-height: 700px) {
+  .hero {
+    position: sticky;
+    top: 0;
+  }
+}
+
+.rise {
+  display: block;
+  overflow: clip;
+  overflow-clip-margin: 0.04em;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+.rise > * {
+  display: block;
+  animation: rise 1.1s cubic-bezier(0.16, 1, 0.3, 1) calc(0.25s + var(--i, 0) * 0.1s) backwards;
+}
+@keyframes rise {
+  from {
+    transform: translateY(120%);
+  }
+}
+
+/* ─── Estrellas con parallax ─────────────────────────────────────────────── */
+
+.stars {
+  position: absolute;
+  inset: -30vh 0;
+  background-size: 1200px;
+  pointer-events: none;
+}
+.stars-far {
+  background-image: url("/estrellas-lejos.svg");
+}
+.stars-near {
+  background-image: url("/estrellas-cerca.svg");
+}
+
+[data-speed],
+[data-exit] {
+  will-change: transform;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
   }
 }

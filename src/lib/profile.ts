@@ -6,8 +6,8 @@
 export const profile = {
   name: "Rafael Andres Rossel Galarza",
   alias: "dev29",
-  role: "Backend Engineer",
-  headline: "Backend Engineer · Node.js · NestJS · AWS",
+  role: "Desarrollador Full Stack",
+  headline: "Desarrollador Full Stack con NestJS, Next.js y AWS",
   tagline:
     "Ingeniero de Sistemas e Informática especializado en el ecosistema Node.js: arquitecturas escalables con DDD, NestJS e infraestructura en AWS.",
   email: "rosselgalarzarafael@gmail.com",

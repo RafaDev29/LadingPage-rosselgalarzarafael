@@ -1,3 +1,4 @@
+import { Motion } from "@/components/Motion";
 import { Clients } from "@/components/sections/Clients";
 import { Experience } from "@/components/sections/Experience";
 import { Footer } from "@/components/sections/Footer";
@@ -18,6 +19,7 @@ export default function Home() {
         <Skills />
       </main>
       <Footer />
+      <Motion />
     </>
   );
 }
