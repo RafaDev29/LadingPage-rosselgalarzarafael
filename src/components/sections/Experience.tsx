@@ -17,8 +17,8 @@ const NODE_COLORS = [
  * Bitácora de Misiones: la trayectoria profesional como línea de tiempo
  * estelar. El rail vertical se va "dibujando" con el progreso del scroll
  * (useScroll + scaleY con spring) y cada misión es un nodo-estrella de un
- * color distinto. La misión actual (QhatuPE) lleva halo pulsante y su logro
- * insignia como badge.
+ * color distinto. Las misiones actuales llevan halo pulsante y, si tienen
+ * logro insignia, lo muestran como badge.
  */
 export function Experience() {
   const sectionRef = useRef<HTMLElement>(null);

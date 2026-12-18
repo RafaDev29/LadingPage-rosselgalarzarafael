@@ -167,6 +167,17 @@ export type Experience = {
 // Bullets curados con enfoque backend (del CV completo)
 export const experience: Experience[] = [
   {
+    company: "Perseal",
+    role: "Desarrollador Full Stack",
+    location: "Lima, Perú",
+    period: "ago 2026 — presente",
+    current: true,
+    bullets: [
+      "Desarrollo y mantenimiento de aplicaciones web, desde el backend hasta la interfaz de usuario.",
+    ],
+    stack: ["Node.js", "TypeScript"],
+  },
+  {
     company: "QhatuPE",
     url: "https://qhatupe.com",
     role: "Cofundador & Desarrollador Full Stack",
@@ -204,17 +215,6 @@ export const experience: Experience[] = [
       "WebSockets para monitoreo en tiempo real y arquitectura de almacenamiento distribuido en S3.",
     ],
     stack: ["NestJS", "Spring Boot", "Python", "AWS S3"],
-  },
-  {
-    company: "OPSELI SAC",
-    role: "Desarrollador Full Stack",
-    location: "Lima, Perú",
-    period: "ene 2023 — sep 2023",
-    bullets: [
-      "Servicios backend con Node.js desplegados en DigitalOcean.",
-      "Interfaces web responsivas con Vue.js, optimizando experiencia de usuario y rendimiento.",
-    ],
-    stack: ["Node.js", "Vue.js", "DigitalOcean"],
   },
 ];
 
@@ -317,5 +317,13 @@ export const clients: Client[] = [
     service:
       "Servicios backend en NestJS para vigilancia y monitoreo en tiempo real, con WebSockets y Apache Kafka sobre PostgreSQL.",
     tags: ["NestJS", "Kafka", "WebSockets"],
+  },
+  {
+    name: "Total Chems",
+    fullName: "TOTALCHEMS MINING SUPPORT PERU S.A.C.",
+    sector: "soporte minero",
+    service:
+      "Plataforma de monitoreo de flotas: seguimiento GPS en vivo, gestión de eventos en tiempo real y servicios de transporte con confirmación de entrega.",
+    tags: ["NestJS", "Next.js", "WebSockets", "PostgreSQL"],
   },
 ];

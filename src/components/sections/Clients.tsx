@@ -55,6 +55,15 @@ const CATALOG: {
     duration: 7.7,
     delay: 0.3,
   },
+  {
+    pose: "sentado",
+    poseName: "Felis Metallica",
+    coords: "α 15h 36m · δ −16° 20′",
+    dot: "bg-stellar-bright",
+    glow: "hover:border-stellar/50 hover:shadow-[0_0_70px_-18px] hover:shadow-stellar",
+    duration: 7.4,
+    delay: 0.7,
+  },
 ];
 
 /**
@@ -103,6 +112,8 @@ export function Clients() {
                 whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
                 viewport={{ once: true, margin: "-60px" }}
                 transition={{ duration: 0.7, delay: entry.delay * 0.4, ease: "easeOut" }}
+                // Con un número impar de aliadas, la última ocupa toda la fila
+                className="sm:last:odd:col-span-2"
               >
                 <motion.div
                   animate={{ y: [0, -8, 0] }}
