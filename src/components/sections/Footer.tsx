@@ -1,65 +1,39 @@
-import { Mail } from "lucide-react";
-import { GithubIcon, GitlabIcon, LinkedinIcon } from "@/components/ui/BrandIcons";
 import { profile } from "@/lib/profile";
 
-/**
- * Cierre + contacto — Server Component.
- */
+const LINKS = [
+  { href: profile.links.github, label: "GitHub" },
+  { href: profile.links.gitlab, label: "GitLab" },
+  { href: profile.links.linkedin, label: "LinkedIn" },
+];
+
 export function Footer() {
   return (
-    <footer id="contacto" className="border-t border-starlight/5">
-      {/* pb extra en móvil: deja respirar al dock de navegación inferior */}
-      <div className="mx-auto max-w-6xl px-6 pb-36 pt-24 md:py-24">
-        <div className="flex flex-col items-center gap-8 text-center">
-          <p className="font-mono text-xs uppercase tracking-[0.3em] text-stellar-bright">
-            transmisión abierta · ¿construimos algo juntos?
-          </p>
-          <a
-            href={`mailto:${profile.email}`}
-            className="flex items-center gap-3 text-2xl font-semibold tracking-tight text-starlight transition-colors hover:text-nebula-bright sm:text-3xl"
-          >
-            <Mail className="size-6 text-nebula-bright" />
-            {profile.email}
-          </a>
-
-          <div className="flex items-center gap-6">
-            <a
-              href={profile.links.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-2 text-sm text-stardust transition-colors hover:text-nebula-bright"
-            >
-              <GithubIcon className="size-4" />
-              @{profile.githubUser}
-            </a>
-            <a
-              href={profile.links.gitlab}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-2 text-sm text-stardust transition-colors hover:text-stellar-bright"
-            >
-              <GitlabIcon className="size-4" />
-              GitLab
-            </a>
-            <a
-              href={profile.links.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-2 text-sm text-stardust transition-colors hover:text-comet"
-            >
-              <LinkedinIcon className="size-4" />
-              /in/rosseldev
-            </a>
-          </div>
-        </div>
-
-        <div className="mt-16 flex flex-col items-center justify-between gap-4 border-t border-starlight/5 pt-8 font-mono text-xs text-stardust sm:flex-row">
+    <footer id="contacto" className="mx-auto max-w-6xl px-6 pb-12 pt-24 md:pt-36">
+      <div className="border-t border-line pt-8">
+        <h2 className="text-2xl font-bold tracking-tight">Contacto</h2>
+        <a
+          href={`mailto:${profile.email}`}
+          className="mt-8 inline-block text-[clamp(1.25rem,5.2vw,3.5rem)] font-extrabold leading-tight tracking-[-0.03em] transition-colors hover:text-sun"
+        >
+          {profile.email}
+        </a>
+        <div className="mt-16 flex flex-wrap justify-between gap-x-8 gap-y-4 text-muted">
+          <ul className="flex gap-6">
+            {LINKS.map((link) => (
+              <li key={link.label}>
+                <a
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-star underline decoration-line decoration-2 underline-offset-4 transition-colors hover:decoration-sun"
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
           <p>
             © {new Date().getFullYear()} {profile.name}
-          </p>
-          <p>
-            navegando el espacio-tiempo con <span className="text-nebula-bright">Next.js</span>{" "}
-            <span aria-hidden>· ᓚᘏᗢ</span>
           </p>
         </div>
       </div>

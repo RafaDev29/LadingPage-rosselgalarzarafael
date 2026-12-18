@@ -1,27 +1,3 @@
-import {
-  siApachekafka,
-  siDocker,
-  siExpress,
-  siGraphql,
-  siJavascript,
-  siMongodb,
-  siMysql,
-  siNestjs,
-  siNextdotjs,
-  siNodedotjs,
-  siPm2,
-  siPostgresql,
-  siPython,
-  siRabbitmq,
-  siReact,
-  siRedis,
-  siSpringboot,
-  siTypescript,
-  siUbuntu,
-  siVuedotjs,
-  type SimpleIcon,
-} from "simple-icons";
-
 /**
  * Fuente única de verdad para tus datos profesionales (sincronizada con tu
  * README de GitHub). Edita este archivo y toda la landing se actualiza.
@@ -53,103 +29,18 @@ export const profile = {
   mainRoles: ["Node.js", "NestJS", "AWS"],
 } as const;
 
-/* ─── Habilidades Cósmicas ────────────────────────────────────────────────── */
+/* ─── Tecnologías ─────────────────────────────────────────────────────────── */
 
-export type SkillItem = {
-  name: string;
-  icon?: SimpleIcon;
-  /** Sobreescribe el color de marca cuando es demasiado oscuro para el fondo */
-  color?: string;
-};
-
-export type SkillCategory = {
-  id: string;
-  title: string;
-  flavor: string;
-  icon: "server" | "cloud" | "smartphone" | "sparkles" | "database";
-  featured?: boolean;
-  items: SkillItem[];
-};
-
-export const skills: SkillCategory[] = [
-  {
-    id: "stellar",
-    title: "Arquitecturas Escalables (DDD) & Microservicios",
-    flavor: "Skill estelar",
-    icon: "sparkles",
-    featured: true,
-    items: [
-      { name: "Domain-Driven Design" },
-      { name: "Microservicios" },
-      { name: "APIs REST" },
-      { name: "Kafka", icon: siApachekafka, color: "#EEF1F8" },
-      { name: "RabbitMQ", icon: siRabbitmq },
-      { name: "Pipelines de despliegue en la nube" },
-    ],
-  },
-  {
-    id: "backend",
-    title: "Backend",
-    flavor: "Núcleo gravitacional",
-    icon: "server",
-    items: [
-      { name: "Node.js", icon: siNodedotjs },
-      { name: "NestJS", icon: siNestjs },
-      { name: "Express", icon: siExpress, color: "#EEF1F8" },
-      { name: "TypeScript", icon: siTypescript },
-      { name: "JavaScript", icon: siJavascript },
-      { name: "GraphQL", icon: siGraphql },
-      { name: "WebSockets", color: "#7DD3FC" }, // protocolo sin marca: ondas de radio (lucide)
-    ],
-  },
-  {
-    id: "cloud",
-    title: "Cloud & DevOps",
-    flavor: "Estación orbital",
-    icon: "cloud",
-    items: [
-      { name: "AWS", color: "#FF9900" }, // sin ícono en simple-icons: usa la nube lucide
-      { name: "Docker", icon: siDocker },
-      { name: "PM2", icon: siPm2, color: "#8B7CE8" },
-      { name: "Ubuntu", icon: siUbuntu },
-    ],
-  },
-  {
-    id: "frontend",
-    title: "Frontend",
-    flavor: "Naves de exploración",
-    icon: "smartphone",
-    items: [
-      { name: "Next.js", icon: siNextdotjs, color: "#EEF1F8" },
-      { name: "React", icon: siReact },
-      { name: "React Native", icon: siReact },
-      { name: "Vue.js", icon: siVuedotjs },
-    ],
-  },
-  {
-    id: "databases",
-    title: "Bases de Datos",
-    flavor: "La despensa",
-    icon: "database",
-    items: [
-      { name: "PostgreSQL", icon: siPostgresql },
-      { name: "MongoDB", icon: siMongodb },
-      { name: "MySQL", icon: siMysql },
-      { name: "Redis", icon: siRedis },
-    ],
-  },
+export const skills: { title: string; items: string[] }[] = [
+  { title: "Backend", items: ["Node.js", "NestJS", "Express", "TypeScript", "JavaScript", "GraphQL", "WebSockets"] },
+  { title: "Arquitectura", items: ["Domain-Driven Design", "Microservicios", "APIs REST", "Kafka", "RabbitMQ"] },
+  { title: "Frontend y móvil", items: ["Next.js", "React", "React Native", "Vue.js"] },
+  { title: "Bases de datos", items: ["PostgreSQL", "MongoDB", "MySQL", "Redis"] },
+  { title: "Nube y despliegue", items: ["AWS", "Docker", "PM2", "Ubuntu"] },
+  { title: "También he usado", items: ["Python", "Java con Spring Boot"] },
 ];
 
-/**
- * Señales lejanas: tecnologías que conoces pero no son tu especialidad.
- * Se muestran con menor peso visual, como cuerpos en exploración.
- */
-export const exploring: SkillItem[] = [
-  { name: "Python", icon: siPython },
-  { name: "Java · Spring Boot", icon: siSpringboot },
-];
-
-/* ─── Experiencia Profesional (Bitácora de Misiones) ──────────────────────── */
+/* ─── Experiencia Profesional ──────────────────────────────────────────────── */
 
 export type Experience = {
   company: string;
@@ -158,7 +49,7 @@ export type Experience = {
   location: string;
   period: string;
   current?: boolean;
-  /** Logro insignia que se muestra como badge destacado */
+  /** Logro insignia que se muestra junto al cargo */
   highlight?: string;
   bullets: string[];
   stack: string[];
@@ -197,7 +88,7 @@ export const experience: Experience[] = [
   {
     company: "D&A Intelligent Solutions",
     role: "Desarrollador Full Stack",
-    location: "Madrid, España · remoto",
+    location: "Madrid, remoto",
     period: "ene 2025 — dic 2025",
     bullets: [
       "Servicios backend con integración de IA en NestJS, desplegados en AWS EC2 tras API Gateway.",
@@ -233,13 +124,12 @@ export const education = [
   },
 ];
 
-/* ─── Proyectos (Dimensiones Exploradas) ──────────────────────────────────── */
+/* ─── Proyectos ───────────────────────────────────────────────────────────── */
 
 export type Project = {
   name: string;
-  description: string; // TODO: afina cada descripción con el detalle real
+  description: string;
   tags: string[];
-  tracking?: boolean; // proyectos de rastreo vehicular remoto (tu especialidad)
 };
 
 export const projects: Project[] = [
@@ -248,7 +138,6 @@ export const projects: Project[] = [
     description:
       "Sistema SaaS de gestión de alertas: análisis en tiempo real, integración de APIs de terceros y monitoreo continuo de vehículos con alertas inteligentes.",
     tags: ["NestJS", "WebSockets", "AWS"],
-    tracking: true,
   },
   {
     name: "SIMTRA",
@@ -260,14 +149,12 @@ export const projects: Project[] = [
     name: "Edispatch",
     description: "Sistema de despacho y asignación inteligente de unidades en campo.",
     tags: ["Node.js", "PostgreSQL"],
-    tracking: true,
   },
   {
     name: "Retranslator",
     description:
       "Retransmisión de tramas GPS entre plataformas de rastreo: protocolos, sockets y tolerancia a fallos.",
     tags: ["TCP/IP", "Node.js", "Microservicios"],
-    tracking: true,
   },
   {
     name: "Ebeacons",
@@ -276,13 +163,12 @@ export const projects: Project[] = [
   },
 ];
 
-/* ─── Clientes (Constelaciones Aliadas) ───────────────────────────────────── */
+/* ─── Clientes ────────────────────────────────────────────────────────────── */
 
 export type Client = {
   name: string;
   /** Razón social o nombre completo (se muestra pequeño) */
   fullName?: string;
-  /** Sector para la ficha de catálogo estelar */
   sector: string;
   service: string;
   tags: string[];

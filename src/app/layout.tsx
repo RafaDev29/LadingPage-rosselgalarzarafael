@@ -1,17 +1,12 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
-import { Starfield } from "@/components/ui/Starfield";
+import localFont from "next/font/local";
 import { profile } from "@/lib/profile";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+const overpass = localFont({
+  src: "./fonts/overpass.woff2",
+  weight: "100 900",
+  variable: "--font-overpass",
 });
 
 const title = `Rafael Rossel (${profile.name}) · ${profile.role}`;
@@ -80,18 +75,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="es"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body className="flex min-h-full flex-col">
+    <html lang="es" className={`${overpass.variable} antialiased`}>
+      <body>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
             __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c"),
           }}
         />
-        <Starfield />
         {children}
       </body>
     </html>

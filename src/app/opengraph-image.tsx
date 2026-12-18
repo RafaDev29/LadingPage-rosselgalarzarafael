@@ -21,9 +21,8 @@ export default function Image() {
           justifyContent: "center",
           alignItems: "flex-start",
           padding: "80px",
-          background:
-            "radial-gradient(circle at 75% 25%, #2e2354 0%, #050505 55%), #050505",
-          color: "#eef1f8",
+          background: "#0b1026",
+          color: "#f2f4fa",
           fontFamily: "sans-serif",
         }}
       >
@@ -31,19 +30,18 @@ export default function Image() {
           style={{
             display: "flex",
             fontSize: 28,
-            letterSpacing: 4,
-            color: "#d69a45",
+            color: "#f5d67b",
             marginBottom: 24,
           }}
         >
-          {profile.alias.toUpperCase()} / WEB29.UK
+          web29.uk
         </div>
         <div
           style={{
             display: "flex",
             fontSize: 72,
             fontWeight: 700,
-            color: "#eef1f8",
+            color: "#f2f4fa",
             marginBottom: 20,
           }}
         >
@@ -53,10 +51,10 @@ export default function Image() {
           style={{
             display: "flex",
             fontSize: 36,
-            color: "#a78bfa",
+            color: "#a3abc4",
           }}
         >
-          {profile.role} - {profile.mainRoles.join(" / ")}
+          {`${profile.role}. ${profile.mainRoles.join(", ")}.`}
         </div>
       </div>
     ),
